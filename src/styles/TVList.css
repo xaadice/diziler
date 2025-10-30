@@ -1,0 +1,128 @@
+.tv-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.tv-list.loading,
+.tv-list.error,
+.tv-list.empty {
+  grid-template-columns: 1fr;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading state */
+.tv-list.loading {
+  background: white;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.tv-list.loading p {
+  font-size: 1.1em;
+  color: #667eea;
+  font-weight: bold;
+}
+
+/* Error state */
+.tv-list.error {
+  background: white;
+  border-radius: 8px;
+  padding: 40px;
+}
+
+.error-message {
+  text-align: center;
+  width: 100%;
+}
+
+.error-message h3 {
+  color: #f44336;
+  margin-bottom: 10px;
+  font-size: 1.5em;
+}
+
+.error-message p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 0.95em;
+}
+
+.retry-button {
+  padding: 10px 25px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.retry-button:hover {
+  background: #764ba2;
+}
+
+/* Empty state */
+.tv-list.empty {
+  background: white;
+  border-radius: 8px;
+  padding: 40px;
+}
+
+.empty-message {
+  text-align: center;
+  width: 100%;
+}
+
+.empty-message h3 {
+  color: #999;
+  margin-bottom: 10px;
+  font-size: 1.5em;
+}
+
+.empty-message p {
+  color: #999;
+  font-size: 0.95em;
+}
+
+@media (max-width: 1024px) {
+  .tv-list {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tv-list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tv-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
